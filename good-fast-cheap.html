@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+    - ứng dụng checkbox Good - Fast - Cheap
+    - Nếu Good - Fast được check thì uncheck Cheap
+    - Nếu Good - Cheap được check thì uncheck Fast
+    - Nếu Fast - Cheap được check thì uncheck Good
+    -->
+
+    <input onclick="check('good')" type="checkbox" name="good" id="good"/> Good</br>
+    <input onclick="check('fast')" type="checkbox" name="fast" id="fast"/> Fast</br>
+    <input onclick="check('cheap')" type="checkbox" name="cheap" id="cheap"/> Cheap</br>
+
+    <script>
+        function check(status){ 
+            let good = document.getElementById("good");
+            let fast = document.getElementById("fast");
+            let cheap = document.getElementById("cheap");
+
+            switch(status){
+                case "good":
+                    if(fast.checked )
+                        cheap.checked = false;
+                    break;
+                case "fast":
+                    if(cheap.checked )
+                        good.checked = false;
+                    break;
+                case "cheap":
+                    if(good.checked )
+                        fast.checked = false;
+                    break;
+            }
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="ball.jpg" alt="" id="ball" width="100px"
+     style="position: absolute; left: 0px; top: 0px;">
+     <!-- <button style="position: absolute;top: 300px;" onclick="diChuyen()">GO</button> -->
+     <script>
+        let ball = document.getElementById("ball");
+
+        function diChuyen(){
+            let x = ball.style.left;
+            x = parseInt(x);
+            ball.style.left = x + 10 + "px";
+        }
+
+        function diChuyenLeft(){
+            let x = ball.style.left;
+            x = parseInt(x);
+            ball.style.left = x - 10 + "px";
+        }
+
+
+        window.addEventListener("keydown", diChuyenKeyboard)
+        function diChuyenKeyboard(evt){
+            // console.log(e.key);
+            switch(evt.key){
+                case "ArrowRight":
+                    diChuyen();
+                    break;
+                case "ArrowLeft":
+                    diChuyenLeft();
+                    break;
+                default:
+                    alert("Vui lòng bấm phím mũi tên");
+                    break;
+            }
+        }
+     </script>
+</body>
+</html>
+<!-- 
+Di chuyển hình ảnh quả bóng lên, xuống, sang trái, sang phải sử dụng các phím tương ứng. 
+Việc này được thực hiện bằng cách thay đổi thuộc tính tọa độ của thẻ khi xử lý event.
+1. Hiển thị hình ảnh quả bóng
+2. Bấm nút => Di chuyển
+3. Sử dụng các phím s, w, a, d thay nút
+
+-->

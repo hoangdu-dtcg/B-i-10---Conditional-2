@@ -1,0 +1,73 @@
+<!-- 
+Hãy phát triển một game nhỏ, có tên là Puzzle:
+
+1. Ứng dụng bao gồm các ô ảnh cho sẵn
+2. Khi click vào một ảnh thì chuyển sang một ảnh khác
+3. Nếu tất cả các ảnh giống nhau thì có hiệu ứng thông báo. 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    img{
+        width: 100px;
+        height: 100px;
+    }
+</style>
+<body>
+    <img onclick="chuyenAnh(this.id)" src="puzzle-img/anh2.jpg" alt="2" id="img1">
+    <img onclick="chuyenAnh(this.id)" src="puzzle-img/anh2.jpg" alt="2" id="img2">
+    <img onclick="chuyenAnh(this.id)" src="puzzle-img/anh3.jpg" alt="3" id="img3">
+
+    <script>
+        function chuyenAnh(idImg){
+            let img = document.getElementById(idImg);
+            let x = parseInt(img.alt);
+
+            // if(x < 5){
+            //     x++;
+            // }else{
+            //     x = 1;
+            // }
+            x  = (x < 5) ? x + 1 : 1;
+
+            img.src = "puzzle-img/anh" + x + ".jpg";
+            img.alt = x;
+            // console.log(img.src);
+            // if(img.src.match("puzzle-img/anh1.jpg"))
+            //     img.src = "puzzle-img/anh2.jpg";
+            // else if(img.src.match("puzzle-img/anh2.jpg"))
+            //     img.src = "puzzle-img/anh3.jpg";
+            // else
+            //     img.src = "puzzle-img/img/anh1.jpg";
+
+            checkAnh();
+        }
+
+        function checkAnh(){
+            let img1 = document.getElementById("img1");
+            let img2 = document.getElementById("img2");
+            let img3 = document.getElementById("img3");
+
+            if(img1.src == img2.src && img2.src == img3.src){
+                alert("Chúc mừng bạn đã giành được 1 quà tặng!");
+            } 
+        }
+        // function chuyenAnh2(){
+        //     let img1 = document.getElementById("img2");
+        //     console.log(img1.src);
+        //     if(img1.src.match("puzzle-img/anh1.jpg"))
+        //         img1.src = "puzzle-img/anh2.jpg";
+        //     else if(img1.src.match("puzzle-img/anh2.jpg"))
+        //         img1.src = "puzzle-img/anh3.jpg";
+        //     else
+        //         img1.src = "puzzle-img/anh1.jpg";
+        // }
+    </script>
+</body>
+</html>
